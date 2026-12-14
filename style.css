@@ -1,0 +1,259 @@
+/* =========================================================
+   1. NEUTRAL THEME VARIABLES
+   ========================================================= */
+:root,
+[data-theme="light"] {
+  --bg: #fafafa;
+  --surface: #f0f0ee;
+  --text: #181818;
+  --muted: #555555;
+  --grid-line: #cfcfcc;
+  --border: #d4d4d0;
+  --border-strong: #666666;
+  --btn-bg: #181818;
+  --btn-text: #fafafa;
+}
+
+[data-theme="dark"] {
+  --bg: #181818;
+  --surface: #252524;
+  --text: #f0f0ee;
+  --muted: #a3a3a0;
+  --grid-line: #3a3a38;
+  --border: #333331;
+  --border-strong: #888884;
+  --btn-bg: #f0f0ee;
+  --btn-text: #181818;
+}
+
+/* =========================================================
+   2. RESET & BASE
+   ========================================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem 1rem;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+}
+
+h1,
+p {
+  margin: 0;
+}
+
+button:not(:disabled) {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+/* =========================================================
+   3. SHELL & HEADER
+   ========================================================= */
+.game-shell {
+  width: min(360px, 100%);
+  display: grid;
+  gap: 1.25rem;
+}
+
+.game-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.game-header h1 {
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.plain-btn {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background-color: transparent;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.875rem;
+}
+
+.plain-btn:hover {
+  border-color: var(--border-strong);
+}
+
+.theme-label-dark {
+  display: none;
+}
+
+[data-theme="dark"] .theme-label-light {
+  display: none;
+}
+
+[data-theme="dark"] .theme-label-dark {
+  display: inline;
+}
+
+/* =========================================================
+   4. MODE & SCOREBOARD
+   ========================================================= */
+.top-bar {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.mode-switch {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.mode-btn {
+  min-height: 44px;
+  padding: 0.25rem 0;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 0.9375rem;
+}
+
+.mode-btn:hover {
+  color: var(--text);
+}
+
+.mode-btn.is-active {
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.scoreboard {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.65rem;
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
+.scoreboard strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.status-line {
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+/* =========================================================
+   5. CLASSIC OPEN 3x3 BOARD
+   ========================================================= */
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  width: 100%;
+  max-width: 312px;
+  margin-inline: auto;
+}
+
+.cell {
+  aspect-ratio: 1 / 1;
+  min-height: 88px;
+  border: none;
+  border-right: 1.5px solid var(--grid-line);
+  border-bottom: 1.5px solid var(--grid-line);
+  background-color: transparent;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 2.35rem;
+  font-weight: 500;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+}
+
+/* Remove outer edges so only classic intersecting grid lines remain */
+.cell:nth-child(3n) {
+  border-right: none;
+}
+
+.cell:nth-child(n + 7) {
+  border-bottom: none;
+}
+
+.cell:hover:not(:disabled) {
+  background-color: var(--surface);
+}
+
+.cell.is-o {
+  color: var(--muted);
+}
+
+.cell.is-win {
+  background-color: var(--surface);
+  font-weight: 700;
+}
+
+/* =========================================================
+   6. ACTION BUTTONS
+   ========================================================= */
+.controls {
+  display: flex;
+  gap: 0.65rem;
+}
+
+.btn {
+  flex: 1;
+  min-height: 44px;
+  padding: 0.55rem 1rem;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  border: 1px solid transparent;
+}
+
+.btn-primary {
+  background-color: var(--btn-bg);
+  color: var(--btn-text);
+}
+
+.btn-primary:hover {
+  opacity: 0.9;
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.btn-outline:hover {
+  border-color: var(--border-strong);
+}

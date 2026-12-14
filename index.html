@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tic Tac Toe</title>
+  <meta name="description" content="A plain, neutral Tic Tac Toe game built with HTML, CSS, and vanilla JavaScript.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="game-header">
+      <h1>Tic Tac Toe</h1>
+      <button
+        type="button"
+        class="plain-btn"
+        id="theme-toggle"
+        aria-label="Switch to dark theme"
+        aria-pressed="false"
+      >
+        <span class="theme-label-light">Dark</span>
+        <span class="theme-label-dark">Light</span>
+      </button>
+    </header>
+
+    <div class="top-bar">
+      <div class="mode-switch" role="group" aria-label="Game mode">
+        <button type="button" class="mode-btn is-active" data-mode="pvp" aria-pressed="true">
+          2 Players
+        </button>
+        <span aria-hidden="true">/</span>
+        <button type="button" class="mode-btn" data-mode="cpu" aria-pressed="false">
+          vs Computer
+        </button>
+        <span aria-hidden="true">/</span>
+        <button type="button" class="mode-btn" data-mode="unbeatable" aria-pressed="false">
+          Unbeatable
+        </button>
+      </div>
+
+      <section class="scoreboard" aria-label="Scoreboard">
+        <span>Player X: <strong id="score-x">0</strong></span>
+        <span aria-hidden="true">·</span>
+        <span>Draws: <strong id="score-draw">0</strong></span>
+        <span aria-hidden="true">·</span>
+        <span><span id="label-o">Player O</span>: <strong id="score-o">0</strong></span>
+      </section>
+    </div>
+
+    <p class="status-line" id="status-text" role="status" aria-live="polite">
+      Player X's turn
+    </p>
+
+    <div class="board" id="board" role="grid" aria-label="Tic Tac Toe board">
+      <button type="button" class="cell" data-index="0" aria-label="Row 1, Column 1, empty"></button>
+      <button type="button" class="cell" data-index="1" aria-label="Row 1, Column 2, empty"></button>
+      <button type="button" class="cell" data-index="2" aria-label="Row 1, Column 3, empty"></button>
+      <button type="button" class="cell" data-index="3" aria-label="Row 2, Column 1, empty"></button>
+      <button type="button" class="cell" data-index="4" aria-label="Row 2, Column 2, empty"></button>
+      <button type="button" class="cell" data-index="5" aria-label="Row 2, Column 3, empty"></button>
+      <button type="button" class="cell" data-index="6" aria-label="Row 3, Column 1, empty"></button>
+      <button type="button" class="cell" data-index="7" aria-label="Row 3, Column 2, empty"></button>
+      <button type="button" class="cell" data-index="8" aria-label="Row 3, Column 3, empty"></button>
+    </div>
+
+    <div class="controls">
+      <button type="button" class="btn btn-primary" id="new-round-btn">New Round</button>
+      <button type="button" class="btn btn-outline" id="reset-score-btn">Reset Score</button>
+    </div>
+  </main>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
